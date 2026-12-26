@@ -1,0 +1,74 @@
+/* Colours used across the page */
+:root {
+  --bg: #f6f8fc;
+  --surface: #ffffff;
+  --text: #1f2430;
+  --muted: #5d6473;
+  --line: #dde2ec;
+  --accent: #1a63d8;
+  --hover: #e8effc;
+}
+
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+
+body {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 24px;
+  font-size: 1.25rem;
+}
+
+/* White content panel, like Drive */
+main {
+  background: var(--surface);
+  margin: 0 16px 16px;
+  padding: 20px;
+  border-radius: 16px;
+  min-height: calc(100vh - 80px);
+}
+
+/* Breadcrumbs */
+.breadcrumbs { display: flex; flex-wrap: wrap; align-items: center; font-size: 1.3rem; }
+.breadcrumbs a { color: var(--muted); text-decoration: none; padding: 4px 10px; border-radius: 20px; overflow-wrap: anywhere; }
+.breadcrumbs a:hover { background: var(--hover); }
+.breadcrumbs a[aria-current] { color: var(--text); }
+.breadcrumbs a + a::before { content: "›"; margin-right: 10px; }
+
+h2 { font-size: .9rem; font-weight: 600; color: var(--muted); margin: 24px 0 12px; }
+.status { color: var(--muted); margin-top: 24px; }
+.status:empty { display: none; }
+
+/* As many columns as fit */
+.grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(180px, 100%), 1fr)); }
+
+.item {
+  display: flex;
+  gap: 12px;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: inherit;
+  text-decoration: none;
+}
+.item:hover { background: var(--hover); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Long names get "..." */
+.item span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; max-width: 100%; }
+.item img { object-fit: contain; }
+
+/* Folders: compact rows */
+.folders .item { align-items: center; padding: 12px 14px; }
+.folders img { width: 28px; height: 28px; flex-shrink: 0; }
+
+/* Files: taller cards with a big icon */
+.files .item { flex-direction: column; align-items: center; padding: 20px 12px 12px; }
+.files img { width: 64px; height: 64px; }

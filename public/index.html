@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Drive</title>
+  <!-- Paths start with "/" so they still work on deep URLs like /folder/a/b -->
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <img src="/assets/folder.png" alt="" width="28" height="28">
+    <span>My Drive</span>
+  </header>
+
+  <main>
+    <!-- Breadcrumb trail, filled by script.js -->
+    <nav id="breadcrumbs" class="breadcrumbs" aria-label="Folder path"></nav>
+
+    <!-- Loading, empty and error messages -->
+    <p id="status" class="status" role="status"></p>
+
+    <section id="folderSection" hidden>
+      <h2>Folders</h2>
+      <div id="folders" class="grid folders"></div>
+    </section>
+
+    <section id="fileSection" hidden>
+      <h2>Files</h2>
+      <div id="files" class="grid files"></div>
+    </section>
+  </main>
+
+  <script src="/script.js"></script>
+</body>
+</html>
